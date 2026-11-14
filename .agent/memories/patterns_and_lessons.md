@@ -94,3 +94,9 @@ Lessons learned while building Vibes Desktop. Imperative rules with the why; one
 
 - Transformers.js sets onnxruntime `wasmPaths` to cdn.jsdelivr.net at import time. Override after import in the worker with bundled `?url` assets (alias `ort-dist` → `node_modules/onnxruntime-web/dist`; the package exports map blocks `onnxruntime-web/dist/*`). Keep the asyncify variant to match what Transformers picks.
 - CSP is injected at build only (Vite `transformIndexHtml`, `apply: 'build'`); a dev CSP breaks the React-refresh inline preamble. Inline scripts are not allowed — put boot scripts in `src/renderer/public/`.
+
+## qwenr Kimi free lane empty content
+
+When Vibes Roles point at local qwenr (127.0.0.1:8787) and executor/default land on kimi-k3 / kimi-k3.1-pro via free lane, chat completions often return empty message.content with the answer only in reasoning_content (especially at low max_tokens; finish_reason may be length from reasoning burn). Keep vibes reasoning→content promotion on for those hosts or pin executor to a Qwen id that fills content. Repeatable probe lives in the sibling qwenr repo as scripts/probe_vibes_roles.py.
+
+_cursor, 2026-11-14, 773fb55_

@@ -2,6 +2,42 @@
 
 Newest first. Each entry: date, what was done, evidence, what's next, open questions.
 
+## 2026-11-14 — Live qwenr mission: PromptOS restore doc
+
+**Done:** Useful dogfood mission against `prompt-os-desktop` via `scripts/live-qwenr-promptos-restore.mjs` / `tests/live-qwenr-promptos.e2e.test.ts`. Planner `auto:coord`, executor+default pinned `qwen3.8-max`, reviewer `auto:qa`. Mission **done** (~7m); wrote `docs/RESTORE-FROM-215.md` (~14KB).
+
+**Blockers hit then fixed:** (1) `auto:coder` → kimi free lane 400 on vibes `temperature=0.9`; (2) qwenr remapped exact `qwen3.8-max` to kimi via `free_quota_spread` — fixed in qwenr `place()` with exact-id pass-through (`exact_free`); (3) ledger wait matched prior failed row — fixed with per-run userdata + `afterMs` filter.
+
+**Evidence:** vitest `1 passed`; file on disk; qwenr place test `test_exact_model_id_not_remapped_by_free_spread`.
+
+**Next:** Apply same Roles in the desktop UI for interactive runs; optional construct T25 offload.
+
+---
+
+## 2026-11-14 — T89 Qwen / qwenr mission-role matrix (local)
+
+**Done:** Stood up local `qwenr` on `127.0.0.1:8787` and probed Vibes role → OpenBot alias placements against Qwen Cloud (free lane preferred).
+
+| Vibes role | qwenr alias | Placed model (sample) | Lane | Aff |
+|---|---|---|---|---|
+| planner | `auto:coord` | `qwen3.8-max-0902` | free | 95 |
+| executor | `auto:coder` | `kimi-k3.1-pro` | free | 95 |
+| reviewer | `auto:qa` | `qwen3.8-flash` / `deepseek-v4.1-flash` | free | 88–86 |
+| triage | `auto:ops` | `qwen3.8-max` | free | 88 |
+| default | `auto` | `kimi-k3` | free | 90 |
+
+**Roles config:** base URL `http://127.0.0.1:8787` (normalize → `/v1`); models = aliases above. Repeatable probe: `qwenr/scripts/probe_vibes_roles.py`.
+
+**Gotchas:** `qwencloud` CLI token expired (free-tier sync failed; catalog free lane still worked). Kimi free placements often return empty `content` with answer in `reasoning_content` (esp. low `max_tokens`) — vibes must keep reasoning→content promotion when executor/default hit those models. Sticky + free_quota_spread can change the concrete id between runs.
+
+**Evidence:** qwenr server logs + `placement.ndjson` completions `ok:true` for all five aliases; probe script exit 0.
+
+**Next:** Apply Roles in Vibes Desktop UI + one live mission smoke; `qwencloud login` to restore free-tier sync; then construct T25 offload.
+
+**Open:** Full Electron Roles save not exercised this session (app not on CDP :9223).
+
+---
+
 ## 2026-11-04 — Live Defiant Fable + T85 tool budget
 
 **Done:** Live mission smoke against Unsloth `.5.157` Defiant Fable Q6_K with `VIBES_LIVE_TOOL_BUDGET=6`. Harness: `scripts/live-t85-defiant.mjs` (Settings token → env) + live e2e accepts `VIBES_LIVE_API_KEY` / writes `role-mcp-policy.json`.

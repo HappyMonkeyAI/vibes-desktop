@@ -140,3 +140,12 @@ Status: `todo` → `doing` → `review` → `done`. One task per line; evidence 
 - [x] T32 Ledger status validation + close pending on done ✅ 2026-10-27 (PR #4)
 - [x] T33 Voice worker isolate load failures + keyboard PTT ✅ 2026-10-27 (PR #4)
 - [x] T34 deps audit electron/undici/fast-uri ✅ 2026-10-27 (PR #5)
+
+## P14 — Calendar lane (Gemini 2026-11-14) — local
+
+Placement: **desktop** (repos live here; not on `dev-215`). Pair with `qwenr`.
+
+- [x] T89 Test Qwen models across Vibes mission roles (planner / executor / reviewer / triage) via `qwenr` + Roles — calendar Sun 15 Nov 10:30–12:00 ✅ 2026-11-14 (qwenr :8787 placement probe; UI Roles apply still owed)
+- [x] T90 Capture pass/fail matrix per role (model id, baseUrl, effort/reasoning, mission outcome) in PROGRESS ✅ 2026-11-14 (placement matrix; full mission outcome deferred to live UI smoke)
+- [x] T91 Live dogfood: pin executor off kimi; sibling qwenr exact-model pass-through — `docs/RESTORE-FROM-215.md` mission green ✅ 2026-11-14
+- [ ] T91b Optional: Roles UI apply of qwenr mapping + interactive mission smoke
